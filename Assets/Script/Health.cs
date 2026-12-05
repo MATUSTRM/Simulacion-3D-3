@@ -1,0 +1,62 @@
+
+using UnityEngine;
+using System;
+
+public class Health : MonoBehaviour
+{
+    public float maxHp = 100f;
+    public float hp;
+
+    Renderer[] renderers;
+    Collider[] colliders;
+
+    public bool IsDead { get; private set; }
+
+    public event Action<Health> OnDeath;
+
+    void Awake()
+    {
+        renderers = GetComponentsInChildren<Renderer>(true);
+        colliders = GetComponentsInChildren<Collider>(true);
+        hp = maxHp;
+    }
+
+    public void TakeDamage(float damage)
+    {
+        if (IsDead) return;
+
+        hp -= damage;
+
+        Debug.Log(name + " Vida: " + hp);
+
+        if (hp <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        IsDead = true;
+
+        foreach (Renderer r in renderers)
+            r.enabled = false;
+
+        foreach (Collider c in colliders)
+            c.enabled = false;
+
+        OnDeath?.Invoke(this);
+    }
+
+    public void Revive()
+    {
+        hp = maxHp;
+        IsDead = false;
+
+        foreach (Renderer r in renderers)
+            r.enabled = true;
+
+        foreach (Collider c in colliders)
+            c.enabled = true;
+    }
+}
