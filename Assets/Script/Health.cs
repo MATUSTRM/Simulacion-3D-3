@@ -46,6 +46,10 @@ public class Health : MonoBehaviour
             c.enabled = false;
 
         OnDeath?.Invoke(this);
+        TargetScore targetScore = GetComponent<TargetScore>();
+
+        if (targetScore != null)
+            targetScore.GiveScore();
     }
 
     public void Revive()

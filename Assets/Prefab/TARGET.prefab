@@ -4909,6 +4909,7 @@ GameObject:
   - component: {fileID: 5060599693439370826}
   - component: {fileID: 4016990797170400584}
   - component: {fileID: 5446009443489154642}
+  - component: {fileID: 2943506485135287052}
   m_Layer: 0
   m_Name: OBJETIVO
   m_TagString: Untagged
@@ -5074,6 +5075,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHp: 10
   hp: 100
+--- !u!114 &2943506485135287052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081726991728775119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b2953863579e0a4cbab5fd1c288bc78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetScore
+  points: 100
 --- !u!1 &2848574190824137156
 GameObject:
   m_ObjectHideFlags: 0
