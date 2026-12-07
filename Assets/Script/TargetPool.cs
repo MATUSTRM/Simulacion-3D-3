@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -24,7 +23,7 @@ public class TargetPool : MonoBehaviour
     {
         foreach (GameObject target in targets)
         {
-            Health health = target.GetComponent<Health>();
+            Health health = target.GetComponentInChildren<Health>();
 
             if (!target.activeSelf || health.IsDead)
             {
@@ -43,7 +42,9 @@ public class TargetPool : MonoBehaviour
 
         targets.Add(newTarget);
 
-        newTarget.GetComponent<Health>().Revive();
+        Health newHealth = newTarget.GetComponentInChildren<Health>();
+
+        newHealth.Revive();
 
         return newTarget;
     }

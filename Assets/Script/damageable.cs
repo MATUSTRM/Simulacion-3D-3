@@ -1,19 +1,17 @@
-
 using UnityEngine;
 
 public class damageable : MonoBehaviour
 {
     public float damage = 10f;
+    
 
-
-    void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        Health health = other.gameObject.GetComponent<Health>();
+        Health health = collision.gameObject.GetComponent<Health>();
 
         if (health != null)
         {
             health.TakeDamage(damage);
         }
-        
     }
 }

@@ -9,31 +9,39 @@ public class WaveManager : MonoBehaviour
     public Transform[] spawnPoints;
 
     public TMP_Text waveText;
+    public Animator animator;
 
-    public int currentWave = 0;
-    public int initialTargets = 5;
-    public int targetsPerWave = 3;
+    public int[] targetsPerWave;
 
     public float timeBetweenWaves = 3f;
 
+    int currentWave = 0;
     int aliveTargets;
     bool changingWave;
 
     void Start()
     {
+        changingWave = true;
         StartCoroutine(StartNextWave());
     }
 
     IEnumerator StartNextWave()
     {
-        changingWave = true;
-
         yield return new WaitForSeconds(timeBetweenWaves);
 
+        animator.SetTrigger("Close");
+    }
+
+    // Animation Event: final de la animación Close
+    public void SpawnTargets()
+    {
         currentWave++;
 
-        int amount = initialTargets + 
-                     (currentWave - 1) * targetsPerWave;
+        int index = currentWave - 1;
+
+        int amount = targetsPerWave[
+            Mathf.Min(index, targetsPerWave.Length - 1)
+        ];
 
         aliveTargets = amount;
 
@@ -53,12 +61,21 @@ public class WaveManager : MonoBehaviour
                 point.rotation
             );
 
-            Health health = target.GetComponent<Health>();
+            Health health = target.GetComponentInChildren<Health>(true);
 
+            health.OnDeath -= TargetKilled;
             health.OnDeath += TargetKilled;
         }
 
+        animator.SetTrigger("Open");
+    }
+
+    // Animation Event: final de la animación Open
+    public void FinishTransition()
+    {
         changingWave = false;
+
+        Debug.Log("Oleada activa: " + currentWave);
     }
 
     void TargetKilled(Health target)
@@ -71,6 +88,7 @@ public class WaveManager : MonoBehaviour
 
         if (aliveTargets <= 0 && !changingWave)
         {
+            changingWave = true;
             StartCoroutine(StartNextWave());
         }
     }
