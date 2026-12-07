@@ -6,11 +6,14 @@ using System.Collections.Generic;
 
 public class CanonController : MonoBehaviour
 {
+    public AudioSource audioDisparo;
     public Animator animator;
     public ParticleSystem particle_shoot;
     [Header("Configuracion del cañon")]
     public Transform puntoDisparo;
-
+    [Header("Control del cañón")]
+    public bool puedeMover = true;
+    public bool puedeDisparar = true;
     [Header("Apuntado")]
     public float sensibilidad = 0.5f;
     public float anguloMinimoVertical = -10f;
@@ -106,10 +109,17 @@ public class CanonController : MonoBehaviour
 
     void Update()
     {
+    if (puedeMover)
+    {
         ControlarApuntado();
         ControlarTeclado();
         SuavizarMovimiento();
+    }
+
+    if (puedeDisparar)
+    {
         ControlarDisparoAutomatico();
+    }
     }
 
     // -------------------------
@@ -319,7 +329,8 @@ public class CanonController : MonoBehaviour
             puntoDisparo.position,
             puntoDisparo.rotation
         );
-
+        
+        
         pelota.SetActive(true);
 
         Rigidbody rb = pelota.GetComponent<Rigidbody>();
@@ -335,6 +346,9 @@ public class CanonController : MonoBehaviour
             );
             particle_shoot.Play();
             animator.Play("Shoot",0,0f);
+
+        if (audioDisparo != null)
+            audioDisparo.Play();
         }
 
         StartCoroutine(DevolverDespuesDeTiempo(pelota));
@@ -371,5 +385,27 @@ public class CanonController : MonoBehaviour
                     (1f / Mathf.Max(0.1f, cadenciaDisparo));
             }
         }
+    }
+
+    public void ActivarMovimiento()
+    {
+        puedeMover = true;
+    }
+
+    public void DesactivarMovimiento()
+    {
+        puedeMover = false;
+    }
+
+    public void ActivarDisparo()
+    {
+        puedeDisparar = true;
+        botonDisparoPresionado = false;
+    }
+
+    public void DesactivarDisparo()
+    {
+        puedeDisparar = false;
+        botonDisparoPresionado = false;
     }
 }

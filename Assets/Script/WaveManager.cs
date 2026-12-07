@@ -13,6 +13,7 @@ public class WaveManager : MonoBehaviour
     public Animator animator;
 
     public int[] targetsPerWave;
+    public bool isPaused;
 
     public float timeBetweenWaves = 3f;
 
@@ -31,23 +32,35 @@ public class WaveManager : MonoBehaviour
         changingWave = true;
 
         yield return new WaitForSeconds(timeBetweenWaves);
+        yield return WaitWhilePaused();
 
         animator.SetTrigger("Close");
 
-        yield return new WaitForSeconds(1f); // Duración de Close
+        yield return new WaitForSeconds(1f);
+        yield return WaitWhilePaused();
 
-        yield return new WaitForSeconds(transitionDelay); // Pausa adicional
+        yield return new WaitForSeconds(transitionDelay);
+        yield return WaitWhilePaused();
 
         SpawnTargets();
 
-        yield return new WaitForSeconds(1f); // Duración de Open
+        yield return new WaitForSeconds(1f);
+        yield return WaitWhilePaused();
 
         changingWave = false;
 
         Debug.Log("Oleada activa: " + currentWave);
     }
 
-    // Animation Event: final de la animación Close
+    IEnumerator WaitWhilePaused()
+    {
+        while (isPaused)
+        {
+            yield return null;
+        }
+    }
+
+    // Animation Event: final de Close
     public void SpawnTargets()
     {
         currentWave++;
@@ -85,8 +98,7 @@ public class WaveManager : MonoBehaviour
         animator.SetTrigger("Open");
     }
 
-    // Animation Event: final de la animación Open
-    
+    // Animation Event: final de Open
 
     void TargetKilled(Health target)
     {
@@ -101,5 +113,15 @@ public class WaveManager : MonoBehaviour
             changingWave = true;
             StartCoroutine(StartNextWave());
         }
+    }
+
+    public void PauseWaveManager()
+    {
+        isPaused = true;
+    }
+
+    public void ResumeWaveManager()
+    {
+        isPaused = false;
     }
 }
