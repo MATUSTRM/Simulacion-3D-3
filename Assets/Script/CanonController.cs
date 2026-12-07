@@ -63,6 +63,18 @@ public class CanonController : MonoBehaviour
     private Queue<GameObject> poolPelotas =
         new Queue<GameObject>();
 
+
+    private bool botonDisparoPresionado = false;
+
+    public void PresionarDisparo()
+    {
+        botonDisparoPresionado = true;
+    }
+
+    public void SoltarDisparo()
+    {
+        botonDisparoPresionado = false;
+    }
     // -------------------------
     // INPUT SYSTEM
     // -------------------------
@@ -346,10 +358,10 @@ public class CanonController : MonoBehaviour
 
     void ControlarDisparoAutomatico()
     {
-        if (disparar == null)
-            return;
+        bool disparoTeclado = disparar != null &&
+                            disparar.action.IsPressed();
 
-        if (disparar.action.IsPressed())
+        if (disparoTeclado || botonDisparoPresionado)
         {
             if (Time.time >= siguienteDisparo)
             {
