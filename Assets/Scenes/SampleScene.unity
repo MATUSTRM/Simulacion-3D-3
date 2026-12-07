@@ -2497,6 +2497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
   pool: {fileID: 732507193}
+  transitionDelay: 1
   spawnPoints:
   - {fileID: 22493831}
   - {fileID: 1269264122}

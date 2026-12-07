@@ -6,6 +6,7 @@ using TMPro;
 public class WaveManager : MonoBehaviour
 {
     public TargetPool pool;
+    public float transitionDelay = 1.5f;
     public Transform[] spawnPoints;
 
     public TMP_Text waveText;
@@ -27,9 +28,23 @@ public class WaveManager : MonoBehaviour
 
     IEnumerator StartNextWave()
     {
+        changingWave = true;
+
         yield return new WaitForSeconds(timeBetweenWaves);
 
         animator.SetTrigger("Close");
+
+        yield return new WaitForSeconds(1f); // Duración de Close
+
+        yield return new WaitForSeconds(transitionDelay); // Pausa adicional
+
+        SpawnTargets();
+
+        yield return new WaitForSeconds(1f); // Duración de Open
+
+        changingWave = false;
+
+        Debug.Log("Oleada activa: " + currentWave);
     }
 
     // Animation Event: final de la animación Close
@@ -71,12 +86,7 @@ public class WaveManager : MonoBehaviour
     }
 
     // Animation Event: final de la animación Open
-    public void FinishTransition()
-    {
-        changingWave = false;
-
-        Debug.Log("Oleada activa: " + currentWave);
-    }
+    
 
     void TargetKilled(Health target)
     {
