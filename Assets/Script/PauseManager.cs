@@ -1,8 +1,13 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class PauseManager : MonoBehaviour
 {
+    public static event Action OnGamePaused;
+    public static event Action OnGameResumed;
+
     [SerializeField] private UI_Manager uiManager;
 
     [Header("Paneles")]
@@ -33,12 +38,16 @@ public class PauseManager : MonoBehaviour
     {
         GameManager.Instance.ChangeState(GameManager.GameState.Paused);
 
+        OnGamePaused?.Invoke();
+
         uiManager.MostrarPanel(pausePanelIndex);
     }
 
     public void Resume()
     {
         GameManager.Instance.ChangeState(GameManager.GameState.Playing);
+
+        OnGameResumed?.Invoke();
 
         uiManager.MostrarPaneles(resumePaneles);
     }
