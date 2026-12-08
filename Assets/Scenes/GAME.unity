@@ -965,7 +965,7 @@ MonoBehaviour:
   disparar: {fileID: 7169624286757518903, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   velocidadTeclado: 10
   fuerzaDisparo: 50
-  cadenciaDisparo: 10
+  cadenciaDisparo: 4
   pelotaPrefab: {fileID: 7606076715831565353, guid: 4afc0776e1f0d64478b59cd3c3e99dff, type: 3}
   cantidadInicialPelotas: 30
   tiempoVidaPelota: 4
@@ -2548,7 +2548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   timerFill: {fileID: 498558769}
-  startTime: 30
+  startTime: 90
   isRunning: 0
 --- !u!4 &549197924
 Transform:
@@ -6354,8 +6354,8 @@ MonoBehaviour:
   waveText: {fileID: 461148349}
   animator: {fileID: 1634868273}
   waves:
-  - waveName: 
-    targetAmount: 0
+  - waveName: TUTORIAL
+    targetAmount: 5
     spawnPoints:
     - {fileID: 2064063919}
     - {fileID: 1402187304}
@@ -6365,8 +6365,18 @@ MonoBehaviour:
     spawnInterval: 0
     randomSpawn: 0
   - waveName: 1
-    targetAmount: 0
-    spawnPoints: []
+    targetAmount: 10
+    spawnPoints:
+    - {fileID: 871400701}
+    - {fileID: 754898680}
+    - {fileID: 546006196}
+    - {fileID: 130968400}
+    - {fileID: 726066401}
+    - {fileID: 1551277912}
+    - {fileID: 1309219614}
+    - {fileID: 763185949}
+    - {fileID: 130968400}
+    - {fileID: 2114719084}
     spawnInterval: 0
     randomSpawn: 1
   transitionDelay: 0
@@ -6525,7 +6535,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!198 &1794457786
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -6535,7 +6545,7 @@ ParticleSystem:
   m_GameObject: {fileID: 1794457785}
   serializedVersion: 8
   lengthInSec: 5
-  simulationSpeed: 3
+  simulationSpeed: 5.64
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -6714,9 +6724,9 @@ ParticleSystem:
         m_RotationOrder: 4
     startColor:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 0
       minColor: {r: 1, g: 0.5153113, b: 0, a: 1}
-      maxColor: {r: 0, g: 0, b: 0, a: 1}
+      maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 0.31804758, b: 0, a: 1}
@@ -11396,7 +11406,7 @@ Transform:
   m_GameObject: {fileID: 1794457785}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.054, y: -0.952, z: 2.713}
+  m_LocalPosition: {x: 0.054, y: -0.952, z: 1.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

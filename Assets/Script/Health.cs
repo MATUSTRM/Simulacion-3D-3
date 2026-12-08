@@ -63,7 +63,7 @@ public class Health : MonoBehaviour
         if (targetScore != null)
             targetScore.GiveScore();
     }
-
+    [ContextMenu("Revive")]
     public void Revive()
     {
         Debug.Log("REVIVE: " + GetInstanceID());

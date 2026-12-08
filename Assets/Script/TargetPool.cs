@@ -21,24 +21,43 @@ public class TargetPool : MonoBehaviour
         }
     }
 
-    
     public GameObject GetTarget(Vector3 position, Quaternion rotation)
     {
         foreach (GameObject target in targets)
         {
             Health[] healths = target.GetComponentsInChildren<Health>(true);
 
-            bool available = !target.activeSelf;
+
+            Debug.Log("REVISANDO: " + target.name);
+            Debug.Log("ACTIVO: " + target.activeSelf);
+            Debug.Log("HEALTH ENCONTRADOS: " + healths.Length);
+
+            foreach (Health health in healths)
+            {
+                Debug.Log(
+                    "VIDA: " + health.hp +
+                    " | MUERTO: " + health.IsDead +
+                    " | ID: " + health.GetInstanceID()
+                );
+            }
+            if (healths.Length == 0)
+                continue;
+
+            bool dead = false;
 
             foreach (Health health in healths)
             {
                 if (health.IsDead)
-                    available = true;
+                {
+                    dead = true;
+                    break;
+                }
             }
 
-            if (available && healths.Length > 0)
+            // Objetivo muerto: revivirlo.
+            if (dead)
             {
-                Debug.Log("REUTILIZANDO: " + target.name);
+                Debug.Log("REVIVIENDO: " + target.name);
 
                 target.transform.SetPositionAndRotation(position, rotation);
 
@@ -51,8 +70,21 @@ public class TargetPool : MonoBehaviour
 
                 return target;
             }
+
+            // Objetivo nuevo: utilizarlo por primera vez.
+            if (!target.activeSelf)
+            {
+                Debug.Log("ACTIVANDO: " + target.name);
+
+                target.transform.SetPositionAndRotation(position, rotation);
+
+                target.SetActive(true);
+
+                return target;
+            }
         }
 
+        // Si no hay objetivos disponibles, crear uno nuevo.
         Debug.Log("CREANDO NUEVO OBJETIVO");
 
         GameObject newTarget = Instantiate(
@@ -66,5 +98,4 @@ public class TargetPool : MonoBehaviour
 
         return newTarget;
     }
-
 }

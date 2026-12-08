@@ -75,7 +75,7 @@ public class WaveManager : MonoBehaviour
         if (currentWave >= waves.Length)
         {
             Debug.Log("Todas las oleadas completadas");
-            return;
+            currentWave = 0;
         }
 
         WaveConfig wave = waves[currentWave];
