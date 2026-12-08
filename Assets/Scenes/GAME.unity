@@ -968,7 +968,7 @@ MonoBehaviour:
   cadenciaDisparo: 4
   pelotaPrefab: {fileID: 7606076715831565353, guid: 4afc0776e1f0d64478b59cd3c3e99dff, type: 3}
   cantidadInicialPelotas: 30
-  tiempoVidaPelota: 4
+  tiempoVidaPelota: 2
   contenedorPelotas: {fileID: 0}
 --- !u!95 &330585549
 Animator:
