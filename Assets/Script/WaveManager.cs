@@ -5,17 +5,19 @@ using TMPro;
 
 public class WaveManager : MonoBehaviour
 {
+    [Header("Referencias")]
     public TargetPool pool;
-    public float transitionDelay = 0.5f;
-    public Transform[] spawnPoints;
-
     public TMP_Text waveText;
     public Animator animator;
 
-    public int[] targetsPerWave;
-    public bool isPaused;
+    [Header("Oleadas")]
+    public WaveConfig[] waves;
 
+    [Header("Transiciones")]
+    public float transitionDelay = 0.5f;
     public float timeBetweenWaves = 3f;
+
+    public bool isPaused;
 
     int currentWave = 0;
     int aliveTargets;
@@ -31,21 +33,16 @@ public class WaveManager : MonoBehaviour
     {
         changingWave = true;
 
-        yield return new WaitForSeconds(timeBetweenWaves);
-        yield return WaitWhilePaused();
+        yield return WaitForTime(timeBetweenWaves);
 
         animator.SetTrigger("Close");
 
-        yield return new WaitForSeconds(1f);
-        yield return WaitWhilePaused();
-
-        yield return new WaitForSeconds(transitionDelay);
-        yield return WaitWhilePaused();
+        yield return WaitForTime(1f);
+        yield return WaitForTime(transitionDelay);
 
         SpawnTargets();
 
-        yield return new WaitForSeconds(1f);
-        yield return WaitWhilePaused();
+        yield return WaitForTime(1f);
 
         changingWave = false;
 
@@ -55,7 +52,19 @@ public class WaveManager : MonoBehaviour
     IEnumerator WaitWhilePaused()
     {
         while (isPaused)
+            yield return null;
+    }
+
+    IEnumerator WaitForTime(float duration)
+    {
+        float timer = 0f;
+
+        while (timer < duration)
         {
+            yield return WaitWhilePaused();
+
+            timer += Time.deltaTime;
+
             yield return null;
         }
     }
@@ -63,42 +72,63 @@ public class WaveManager : MonoBehaviour
     // Animation Event: final de Close
     public void SpawnTargets()
     {
+        if (currentWave >= waves.Length)
+        {
+            Debug.Log("Todas las oleadas completadas");
+            return;
+        }
+
+        WaveConfig wave = waves[currentWave];
+
         currentWave++;
 
-        int index = currentWave - 1;
-
-        int amount = targetsPerWave[
-            Mathf.Min(index, targetsPerWave.Length - 1)
-        ];
-
-        aliveTargets = amount;
+        aliveTargets = wave.targetAmount;
 
         if (waveText != null)
             waveText.text = "OLEADA " + currentWave;
 
-        Debug.Log("Comienza oleada " + currentWave);
+        Debug.Log("Comienza oleada: " + wave.waveName);
 
-        for (int i = 0; i < amount; i++)
+        StartCoroutine(SpawnWaveTargets(wave));
+
+        animator.SetTrigger("Open");
+    }
+
+    IEnumerator SpawnWaveTargets(WaveConfig wave)
+    {
+        for (int i = 0; i < wave.targetAmount; i++)
         {
-            Transform point = spawnPoints[
-                Random.Range(0, spawnPoints.Length)
-            ];
+            yield return WaitWhilePaused();
+
+            SpawnPoint point;
+
+            if (wave.randomSpawn)
+            {
+                point = wave.spawnPoints[
+                    Random.Range(0, wave.spawnPoints.Length)
+                ];
+            }
+            else
+            {
+                point = wave.spawnPoints[
+                    i % wave.spawnPoints.Length
+                ];
+            }
 
             GameObject target = pool.GetTarget(
-                point.position,
-                point.rotation
+                point.transform.position,
+                point.transform.rotation
             );
 
             Health health = target.GetComponentInChildren<Health>(true);
 
             health.OnDeath -= TargetKilled;
             health.OnDeath += TargetKilled;
+
+            if (i < wave.targetAmount - 1)
+                yield return WaitForTime(wave.spawnInterval);
         }
-
-        animator.SetTrigger("Open");
     }
-
-    // Animation Event: final de Open
 
     void TargetKilled(Health target)
     {

@@ -41,8 +41,12 @@ public class Health : MonoBehaviour
     void Die()
     {
         IsDead = true;
+        Debug.Log("MUERTO: " + IsDead +
+          " | ID: " + GetInstanceID());
+        Debug.Log("MURIÓ: " + name);
+        Debug.Log("Objeto raíz: " + transform.root.name);
+        Debug.Log("Raíz activa: " + transform.root.gameObject.activeSelf);
 
-        // Reproducir sonido de muerte
         if (deathSound != null)
             AudioSource.PlayClipAtPoint(deathSound, transform.position, volume);
 
@@ -62,6 +66,7 @@ public class Health : MonoBehaviour
 
     public void Revive()
     {
+        Debug.Log("REVIVE: " + GetInstanceID());
         hp = maxHp;
         IsDead = false;
 
