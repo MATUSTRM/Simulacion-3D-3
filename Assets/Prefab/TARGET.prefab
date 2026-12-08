@@ -5075,6 +5075,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHp: 10
   hp: 100
+  deathSound: {fileID: 8300000, guid: abf6951eeb967ec47a6db328c174c928, type: 3}
+  volume: 1
 --- !u!114 &2943506485135287052
 MonoBehaviour:
   m_ObjectHideFlags: 0

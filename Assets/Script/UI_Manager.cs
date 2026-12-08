@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class UI_Manager : MonoBehaviour
@@ -12,6 +11,19 @@ public class UI_Manager : MonoBehaviour
         if (indice >= 0 && indice < paneles.Length)
         {
             paneles[indice].Mostrar();
+        }
+    }
+
+    public void MostrarPaneles(int[] indices)
+    {
+        OcultarTodos();
+
+        foreach (int indice in indices)
+        {
+            if (indice >= 0 && indice < paneles.Length)
+            {
+                paneles[indice].Mostrar();
+            }
         }
     }
 

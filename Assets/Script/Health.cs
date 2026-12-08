@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System;
 
@@ -6,6 +5,10 @@ public class Health : MonoBehaviour
 {
     public float maxHp = 100f;
     public float hp;
+
+    [Header("Sonido de muerte")]
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private float volume = 1f;
 
     Renderer[] renderers;
     Collider[] colliders;
@@ -39,6 +42,10 @@ public class Health : MonoBehaviour
     {
         IsDead = true;
 
+        // Reproducir sonido de muerte
+        if (deathSound != null)
+            AudioSource.PlayClipAtPoint(deathSound, transform.position, volume);
+
         foreach (Renderer r in renderers)
             r.enabled = false;
 
@@ -46,6 +53,7 @@ public class Health : MonoBehaviour
             c.enabled = false;
 
         OnDeath?.Invoke(this);
+
         TargetScore targetScore = GetComponent<TargetScore>();
 
         if (targetScore != null)
