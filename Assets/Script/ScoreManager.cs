@@ -11,6 +11,7 @@ public class ScoreManager : MonoBehaviour
     public int maxCombo = 10;
 
     int score;
+    public int Score => score;
     int combo;
 
     float comboTimer;

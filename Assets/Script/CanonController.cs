@@ -107,8 +107,8 @@ public class CanonController : MonoBehaviour
         Timer.OnTimerStart -= ActivarMovimiento;
         PauseManager.OnGamePaused -= DesactivarDisparo;
         PauseManager.OnGamePaused -= DesactivarMovimiento;
-        PauseManager.OnGameResumed += ActivarDisparo;
-        PauseManager.OnGameResumed += ActivarMovimiento;
+        PauseManager.OnGameResumed -= ActivarDisparo;
+        PauseManager.OnGameResumed -= ActivarMovimiento;
     }
 
     void Start()

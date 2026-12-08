@@ -6,7 +6,7 @@ using TMPro;
 public class WaveManager : MonoBehaviour
 {
     public TargetPool pool;
-    public float transitionDelay = 1.5f;
+    public float transitionDelay = 0.5f;
     public Transform[] spawnPoints;
 
     public TMP_Text waveText;

@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CollisionParticle : MonoBehaviour
 {
     [Header("Particulas")]
-    [SerializeField] private GameObject particlePrefab;
+    [SerializeField] private ParticleSystem particleEffect;
 
     [Header("Sonido")]
     [SerializeField] private AudioClip collisionSound;
@@ -11,21 +12,33 @@ public class CollisionParticle : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        // Obtener el punto de contacto
-        ContactPoint contact = collision.contacts[0];
+        // Guardar posicion y rotacion de la pelota
+        Vector3 posicion = transform.position;
+        Quaternion rotacion = transform.rotation;
 
-        // Instanciar particula
-        Instantiate(
-            particlePrefab,
-            contact.point,
-            Quaternion.LookRotation(contact.normal)
+        // Separar particulas de la pelota
+        particleEffect.transform.SetParent(null);
+
+        // Mantener posicion y rotacion de la pelota
+        particleEffect.transform.SetPositionAndRotation(
+            posicion,
+            rotacion
         );
 
-        // Reproducir sonido en el punto de colision
-        if (collisionSound != null)
-            AudioSource.PlayClipAtPoint(collisionSound, contact.point, volume);
+        // Reproducir particulas
+        particleEffect.Play();
 
-        // Desactivar objeto
+        // Reproducir sonido
+        if (collisionSound != null)
+            AudioSource.PlayClipAtPoint(
+                collisionSound,
+                posicion,
+                volume
+            );
+        if (collisionSound == null)
+            return;
+        
+        // Desactivar pelota
         gameObject.SetActive(false);
     }
 }
