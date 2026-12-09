@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Unity.VisualScripting;
 
 public class Health : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class Health : MonoBehaviour
 
     [Header("Sonido de muerte")]
     [SerializeField] private AudioClip deathSound;
+    public GameObject hilo;
+    public GameObject box;
     [SerializeField] private float volume = 1f;
 
     Renderer[] renderers;
@@ -41,18 +44,14 @@ public class Health : MonoBehaviour
     void Die()
     {
         IsDead = true;
-        Debug.Log("MUERTO: " + IsDead +
-          " | ID: " + GetInstanceID());
-        Debug.Log("MURIÓ: " + name);
-        Debug.Log("Objeto raíz: " + transform.root.name);
-        Debug.Log("Raíz activa: " + transform.root.gameObject.activeSelf);
-
+        if (box != null)
+            box.SetActive(false);
         if (deathSound != null)
             AudioSource.PlayClipAtPoint(deathSound, transform.position, volume);
 
         foreach (Renderer r in renderers)
             r.enabled = false;
-
+        hilo.SetActive(false);
         foreach (Collider c in colliders)
             c.enabled = false;
 
@@ -66,14 +65,17 @@ public class Health : MonoBehaviour
     [ContextMenu("Revive")]
     public void Revive()
     {
+
         Debug.Log("REVIVE: " + GetInstanceID());
         hp = maxHp;
         IsDead = false;
-
+        if (box != null)
+            box.SetActive(true);
         foreach (Renderer r in renderers)
             r.enabled = true;
 
         foreach (Collider c in colliders)
             c.enabled = true;
+        hilo.SetActive(true);
     }
 }

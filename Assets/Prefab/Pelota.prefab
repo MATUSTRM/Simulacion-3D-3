@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.4414
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.0988286
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -21.806139
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -69,7 +69,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2737093990768376470}
+      addedObject: {fileID: 4069258888459242780}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9511ff2feb40f98429c1d5943c19b50f, type: 3}
       insertIndex: -1
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dc7713357daf8043b924d1f330f2cdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionParticle
-  particleEffect: {fileID: 1892871632843280312}
+  particleEffect: {fileID: 0}
   collisionSound: {fileID: 8300000, guid: 980aa15af13ee384092aa8c89b664b43, type: 3}
   volume: 1
 --- !u!54 &3298174094726579582
@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::damageable
   damage: 10
---- !u!1001 &3210059965254344833
+--- !u!1001 &3533242795678242571
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -180,15 +180,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 680167773450197527, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.32007292
+      value: 0.011395813
       objectReference: {fileID: 0}
     - target: {fileID: 680167773450197527, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.022696225
+      value: 0.017352203
       objectReference: {fileID: 0}
     - target: {fileID: 680167773450197527, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.04152332
+      value: 0.0000000024849762
       objectReference: {fileID: 0}
     - target: {fileID: 680167773450197527, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
       propertyPath: m_LocalRotation.w
@@ -227,13 +227,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
---- !u!198 &1892871632843280312 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 3947607655215378233, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
-  m_PrefabInstance: {fileID: 3210059965254344833}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &2737093990768376470 stripped
+--- !u!4 &4069258888459242780 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 680167773450197527, guid: 8602628297e6c604898ab62cf3637fad, type: 3}
-  m_PrefabInstance: {fileID: 3210059965254344833}
+  m_PrefabInstance: {fileID: 3533242795678242571}
   m_PrefabAsset: {fileID: 0}

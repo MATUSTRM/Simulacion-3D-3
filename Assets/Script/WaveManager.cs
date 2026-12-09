@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 using TMPro;
@@ -96,29 +97,67 @@ public class WaveManager : MonoBehaviour
 
     IEnumerator SpawnWaveTargets(WaveConfig wave)
     {
+        List<SpawnPoint> availablePoints = new List<SpawnPoint>();
+
         for (int i = 0; i < wave.targetAmount; i++)
         {
             yield return WaitWhilePaused();
 
-            SpawnPoint point;
+            availablePoints.Clear();
 
-            if (wave.randomSpawn)
+            // Buscar SpawnPoints libres
+            foreach (SpawnPoint point in wave.spawnPoints)
             {
-                point = wave.spawnPoints[
-                    Random.Range(0, wave.spawnPoints.Length)
-                ];
+                if (point.currentTarget == null ||
+                    !point.currentTarget.activeInHierarchy)
+                {
+                    availablePoints.Add(point);
+                }
+            }
+
+            // Esperar hasta encontrar una posición libre
+            while (availablePoints.Count == 0)
+            {
+                yield return WaitWhilePaused();
+                yield return null;
+
+                foreach (SpawnPoint point in wave.spawnPoints)
+                {
+                    if (point.currentTarget == null ||
+                        !point.currentTarget.activeInHierarchy)
+                    {
+                        availablePoints.Add(point);
+                    }
+                }
+            }
+
+            int index = wave.randomSpawn
+                ? Random.Range(0, availablePoints.Count)
+                : 0;
+
+            SpawnPoint selectedPoint = availablePoints[index];
+
+            GameObject target = selectedPoint.currentTarget;
+
+            // Obtener un objetivo nuevo o reutilizar el anterior
+            if (target == null)
+            {
+                target = pool.GetTarget(
+                    selectedPoint.transform.position,
+                    selectedPoint.transform.rotation
+                );
+
+                selectedPoint.currentTarget = target;
             }
             else
             {
-                point = wave.spawnPoints[
-                    i % wave.spawnPoints.Length
-                ];
-            }
+                target.transform.SetPositionAndRotation(
+                    selectedPoint.transform.position,
+                    selectedPoint.transform.rotation
+                );
 
-            GameObject target = pool.GetTarget(
-                point.transform.position,
-                point.transform.rotation
-            );
+                target.SetActive(true);
+            }
 
             Health health = target.GetComponentInChildren<Health>(true);
 

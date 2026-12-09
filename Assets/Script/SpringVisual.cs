@@ -2,26 +2,22 @@
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class SpringVisual : MonoBehaviour
+public class HiloVisual : MonoBehaviour
 {
     [Header("Puntos")]
     public Transform puntoA;
     public Transform puntoB;
 
-    [Header("Resorte")]
-    [Range(2, 30)]
-    public int vueltas = 12;
-
-    public float radio = 0.15f;
+    [Header("Hilo")]
     public float grosor = 0.025f;
-    public int segmentos = 8;
+    public int lados = 6;
 
     private Mesh mesh;
 
     void Start()
     {
         mesh = new Mesh();
-        mesh.name = "Spring Mesh";
+        mesh.name = "Hilo Mesh";
         GetComponent<MeshFilter>().mesh = mesh;
     }
 
@@ -30,10 +26,10 @@ public class SpringVisual : MonoBehaviour
         if (puntoA == null || puntoB == null)
             return;
 
-        GenerarResorte();
+        GenerarHilo();
     }
 
-    void GenerarResorte()
+    void GenerarHilo()
     {
         Vector3 inicio = transform.InverseTransformPoint(puntoA.position);
         Vector3 final = transform.InverseTransformPoint(puntoB.position);
@@ -41,69 +37,49 @@ public class SpringVisual : MonoBehaviour
         Vector3 direccion = final - inicio;
         float longitud = direccion.magnitude;
 
-        if (longitud < 0.01f)
+        if (longitud < 0.001f)
             return;
 
         Vector3 forward = direccion.normalized;
+
         Vector3 right = Vector3.Cross(forward, Vector3.up);
 
         if (right.sqrMagnitude < 0.001f)
             right = Vector3.Cross(forward, Vector3.right);
 
         right.Normalize();
+
         Vector3 up = Vector3.Cross(forward, right).normalized;
 
-        int cantidad = vueltas * segmentos;
+        Vector3[] vertices = new Vector3[lados * 2];
+        int[] triangles = new int[lados * 6];
 
-        Vector3[] vertices = new Vector3[cantidad * 2];
-        int[] triangles = new int[(cantidad - 1) * 6];
-
-        for (int i = 0; i < cantidad; i++)
+        for (int i = 0; i < lados; i++)
         {
-            float t = (float)i / (cantidad - 1);
-
-            float angulo = t * vueltas * Mathf.PI * 2f;
-
-            Vector3 centro = Vector3.Lerp(inicio, final, t);
+            float angulo = (float)i / lados * Mathf.PI * 2f;
 
             Vector3 offset = (
                 right * Mathf.Cos(angulo) +
                 up * Mathf.Sin(angulo)
-            ) * radio;
+            ) * grosor;
 
-            Vector3 posicion = centro + offset;
-
-            Vector3 siguiente = forward;
-
-            Vector3 tangente = (
-                forward +
-                (-right * Mathf.Sin(angulo) +
-                up * Mathf.Cos(angulo)) *
-                (radio * vueltas * Mathf.PI * 2f / longitud)
-            ).normalized;
-
-            Vector3 normal = Vector3.Cross(tangente, offset.normalized).normalized;
-
-            vertices[i * 2] = posicion + normal * grosor;
-            vertices[i * 2 + 1] = posicion - normal * grosor;
+            vertices[i] = inicio + offset;
+            vertices[i + lados] = final + offset;
         }
 
         int index = 0;
 
-        for (int i = 0; i < cantidad - 1; i++)
+        for (int i = 0; i < lados; i++)
         {
-            int a = i * 2;
-            int b = a + 1;
-            int c = a + 2;
-            int d = a + 3;
+            int siguiente = (i + 1) % lados;
 
-            triangles[index++] = a;
-            triangles[index++] = c;
-            triangles[index++] = b;
+            triangles[index++] = i;
+            triangles[index++] = siguiente;
+            triangles[index++] = i + lados;
 
-            triangles[index++] = b;
-            triangles[index++] = c;
-            triangles[index++] = d;
+            triangles[index++] = siguiente;
+            triangles[index++] = siguiente + lados;
+            triangles[index++] = i + lados;
         }
 
         mesh.Clear();
