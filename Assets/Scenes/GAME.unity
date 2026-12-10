@@ -6847,11 +6847,11 @@ MonoBehaviour:
   - waveName: TUTORIAL
     targetAmount: 5
     spawnPoints:
-    - {fileID: 2064063919}
-    - {fileID: 1402187304}
-    - {fileID: 385272093}
-    - {fileID: 32265902}
-    - {fileID: 1121544298}
+    - {fileID: 2050126561}
+    - {fileID: 323387118}
+    - {fileID: 453594319}
+    - {fileID: 425471423}
+    - {fileID: 763185949}
     spawnInterval: 0
     randomSpawn: 0
   - waveName: 1
