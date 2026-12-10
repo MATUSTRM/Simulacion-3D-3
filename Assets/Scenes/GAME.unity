@@ -6865,6 +6865,74 @@ MonoBehaviour:
     - {fileID: 1551277912}
     spawnInterval: 0
     randomSpawn: 0
+  - waveName: 2
+    targetAmount: 16
+    spawnPoints:
+    - {fileID: 2114719084}
+    - {fileID: 2004713870}
+    - {fileID: 323387118}
+    - {fileID: 546006196}
+    - {fileID: 1135674208}
+    - {fileID: 2098965160}
+    - {fileID: 130968400}
+    - {fileID: 388982520}
+    - {fileID: 1609387620}
+    - {fileID: 503839087}
+    - {fileID: 88608410}
+    - {fileID: 165039613}
+    - {fileID: 416333970}
+    - {fileID: 1121544298}
+    - {fileID: 32265902}
+    - {fileID: 385272093}
+    spawnInterval: 0
+    randomSpawn: 0
+  - waveName: 3
+    targetAmount: 14
+    spawnPoints:
+    - {fileID: 323387118}
+    - {fileID: 546006196}
+    - {fileID: 867686847}
+    - {fileID: 1551277912}
+    - {fileID: 204730910}
+    - {fileID: 1828123018}
+    - {fileID: 388982520}
+    - {fileID: 503839087}
+    - {fileID: 219958186}
+    - {fileID: 2064063919}
+    - {fileID: 1402187304}
+    - {fileID: 385272093}
+    - {fileID: 32265902}
+    - {fileID: 1121544298}
+    spawnInterval: 0
+    randomSpawn: 0
+  - waveName: 4
+    targetAmount: 8
+    spawnPoints:
+    - {fileID: 871400701}
+    - {fileID: 503839087}
+    - {fileID: 1551277912}
+    - {fileID: 1609387620}
+    - {fileID: 219958186}
+    - {fileID: 385272093}
+    - {fileID: 453594319}
+    - {fileID: 204730910}
+    spawnInterval: 0
+    randomSpawn: 0
+  - waveName: 5
+    targetAmount: 10
+    spawnPoints:
+    - {fileID: 1828123018}
+    - {fileID: 503839087}
+    - {fileID: 1402187304}
+    - {fileID: 323387118}
+    - {fileID: 219958186}
+    - {fileID: 2004713870}
+    - {fileID: 546006196}
+    - {fileID: 388982520}
+    - {fileID: 2114719084}
+    - {fileID: 204730910}
+    spawnInterval: 0
+    randomSpawn: 0
   transitionDelay: 0
   timeBetweenWaves: 0
   isPaused: 1
