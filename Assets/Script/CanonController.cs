@@ -90,6 +90,8 @@ public class CanonController : MonoBehaviour
         disparar?.action.Enable();
         Timer.OnTimerStart += ActivarDisparo;
         Timer.OnTimerStart += ActivarMovimiento;
+        Timer.OnTimerFinish += DesactivarMovimiento;
+        Timer.OnTimerFinish += DesactivarDisparo;
         PauseManager.OnGamePaused += DesactivarDisparo;
         PauseManager.OnGamePaused += DesactivarMovimiento;
         PauseManager.OnGameResumed += ActivarDisparo;
@@ -108,6 +110,8 @@ public class CanonController : MonoBehaviour
         PauseManager.OnGamePaused -= DesactivarDisparo;
         PauseManager.OnGamePaused -= DesactivarMovimiento;
         PauseManager.OnGameResumed -= ActivarDisparo;
+        Timer.OnTimerFinish -= DesactivarMovimiento;
+        Timer.OnTimerFinish -= DesactivarDisparo;
         PauseManager.OnGameResumed -= ActivarMovimiento;
     }
 
